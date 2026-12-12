@@ -1,0 +1,143 @@
+/* Coffeehouse surfaces share the existing bag, product and navigation controls. */
+:root {
+  --forest:#183d30;
+  --butter:#fff8e9;
+  --caramel:#edbf83;
+  --green:#244b39;
+  --paper:#fcf9f2;
+}
+.header {background:var(--paper)}
+.header .brand-lockup {color:var(--forest)}
+.coffeehouse,.story {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:stretch;
+}
+.scene {width:100%;height:100%;min-height:0;object-fit:cover;display:block}
+.coffeehouse {
+  background:var(--forest);
+  color:var(--butter);
+  grid-template-columns:49% 51%;
+}
+.coffeehouse>.scene {grid-area:1/2;height:0;min-height:100%}
+.welcome {
+  padding:clamp(42px,5vw,88px) clamp(24px,4vw,72px) clamp(32px,4vw,60px) max(5vw,calc((100vw - 1152px)/2));
+  align-self:center;
+}
+.welcome h1 {
+  font:normal clamp(54px,6.1vw,92px)/1 Georgia,serif;
+  letter-spacing:-.04em;
+  color:var(--butter);
+  margin:0;
+}
+.welcome>p {font-size:clamp(16px,1.3vw,20px);line-height:1.55;max-width:40ch;margin:18px 0 32px;color:#f6ead5}
+.welcome .finder-session {background:none;border:0;border-top:1px solid #ffffff38;border-radius:0;padding:22px 0 0;box-shadow:none}
+.welcome .finder-question {margin:0}
+.welcome .finder-question h2 {font:normal 25px/1.25 Georgia,serif;color:var(--caramel);margin:0 0 16px}
+.welcome .visual-replies {grid-template-columns:1fr 1fr;gap:10px}
+.welcome .quick-replies .visual-choice {
+  min-height:80px;
+  padding:14px;
+  border-radius:8px;
+  gap:12px;
+  background:var(--butter);
+  color:var(--forest);
+  border:1px solid var(--butter);
+}
+.welcome .visual-choice svg {flex:none}
+.welcome .visual-choice strong {font-size:16px}
+.welcome .visual-choice small {font-size:12px;margin-top:4px}
+.welcome .visual-choice .choice-arrow,.welcome .step-dots {display:none}
+.welcome .finder-bottom {margin:6px 0 0;padding:0;border:none}
+.welcome .finder-bottom .link,.welcome .finder-bottom .small,.welcome .finder-note {color:#eee4d3}
+.welcome .finder-bottom .link {color:var(--butter);font-size:15px;min-height:44px}
+.welcome .finder-note {margin:0;font-size:12px}
+.welcome :focus-visible,footer :focus-visible {outline:3px solid var(--caramel);outline-offset:4px}
+.wrap.storefront {padding-block:44px 64px}
+.storefront h2,.story h2 {font:normal clamp(30px,3vw,44px)/1.12 Georgia,serif;color:var(--forest);letter-spacing:-.03em}
+.storefront .sectionhead {margin-bottom:22px}
+.storefront .home-products {grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.product .product-image {border-radius:10px}
+.product h3 {font:600 clamp(18px,1.5vw,22px)/1.2 Georgia,serif;min-height:0;color:var(--forest)}
+.product .meta {margin-top:13px}
+.product .price-row {margin-top:auto;padding-top:12px}
+.story {margin-top:64px;background:#f1e7d6}
+.story>.scene {height:0;min-height:100%}
+.story>div {padding:clamp(32px,4.4vw,70px);align-self:center}
+.story h2 {margin:0 0 22px}
+.story p {line-height:1.7;margin:0 0 20px;max-width:46ch}
+.story .menu-category {
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  width:100%;
+  min-height:62px;
+  text-align:left;
+  background:transparent;
+  border:0;
+  border-top:1px solid #cdbda6;
+  border-radius:0;
+  padding:9px 0;
+  gap:16px;
+  color:var(--coffee);
+  font:normal 19px Georgia,serif;
+}
+.storefront .story .menu-category img {width:46px;height:46px;border-radius:50%}
+.story .menu-category span:last-child {margin-left:auto}
+.story .menu-category:hover {box-shadow:none;color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.origin-story {background:var(--forest);color:var(--butter)}
+.origin-story .scene {grid-area:1/2}
+.origin-story h2,.origin-story p {color:var(--butter)}
+.origin-story a {display:inline-flex;align-items:center;min-height:44px;margin-right:18px;color:var(--caramel);text-decoration:underline;text-underline-offset:5px}
+footer {background:#2c1d16;padding-block:52px}
+footer .logo {font:600 30px Georgia,serif}
+footer .logo small {font-size:11px;color:var(--caramel)}
+footer b {color:var(--caramel)}
+@media(max-width:1100px){
+ .welcome .visual-choice svg {display:none}
+ .storefront .home-products {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+ .welcome .visual-replies {grid-template-columns:1fr}
+ .welcome .visual-choice svg {display:block}
+ .welcome .quick-replies .visual-choice {min-height:56px;padding:10px}
+ .welcome .visual-choice small {display:none}
+}
+@media(max-width:760px){
+ .coffeehouse,.story {display:flex;flex-direction:column}
+ .coffeehouse>.scene {height:clamp(158px,54vw,300px);min-height:0;object-position:center 56%}
+ .welcome {width:100%;padding:24px 5vw 20px}
+ .welcome h1 {font-size:clamp(43px,11vw,60px)}
+ .welcome>p {font-size:15px;margin:10px 0 18px}
+ .welcome .finder-session {padding-top:14px}
+ .welcome .finder-question h2 {font-size:22px;margin-bottom:12px}
+ .welcome .visual-replies {grid-template-columns:1fr 1fr;gap:8px}
+ .welcome .quick-replies .visual-choice {gap:7px;justify-content:center;padding:8px 3px}
+ .welcome .visual-choice strong {font-size:14px}
+ .welcome .visual-choice svg {width:22px;height:22px}
+ .wrap.storefront {padding-block:28px 34px}
+ .storefront .home-products {gap:24px 12px}
+ .storefront .sectionhead {margin-bottom:14px}
+ .storefront h2 {font-size:clamp(24px,6.8vw,32px)}
+ .product h3 {font-size:17px}
+ .story {margin-top:32px}
+ .story>.scene {height:auto;min-height:0;aspect-ratio:1.65}
+ .story>div {padding:26px 20px;width:100%}
+ .story h2 {margin-bottom:14px;font-size:30px}
+ .story p {font-size:15px}
+ footer {padding-block:36px;gap:24px}
+}
+@media(max-width:360px){.welcome .visual-choice svg {display:none}}
+
+/* Keep edited preferences distinct from the next question. */
+.finder-band .answer-trail,.finder-standalone .answer-trail {margin-bottom:20px}
+.finder-band .finder-question h2,.finder-standalone .finder-question h2 {
+  font:normal clamp(23px,2vw,30px)/1.2 Georgia,serif;
+  color:var(--forest);
+  margin-bottom:12px;
+}
+.finder-band .finder-top h1 {color:var(--forest)}
+.finder-band .finder-question .barista-reaction {margin-bottom:14px}
+@media(min-width:761px) and (max-width:979px){
+ .finder-question h2 {scroll-margin-top:155px}
+}
