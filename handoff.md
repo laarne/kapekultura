@@ -1,9 +1,19 @@
 # KapeKultura — Development Handoff
 
 **Updated:** 2026-12-13 (Philippines)
-**Current source:** V9.4 on main, based on V9.3 commit `018bb6690a85313e913cb98cbb3be86586e4ee83`.
+**Current source:** V10 on main, based on V9.4 at `ebef16d`.
 **Repository:** https://github.com/laarne/kapekultura
 **Public site:** https://laarne.github.io/kapekultura/
+
+## V10 coffeehouse release
+
+[Application commit ba1409b](https://github.com/laarne/kapekultura/commit/ba1409b) · [Pages workflow](https://github.com/laarne/kapekultura/actions/runs/48999801173)
+
+- The homepage opens with “Kape tayo.” and two live Personal Barista choices. The first answer replaces the welcome photo with the next question. Restart restores it. House favorites open in the pictured serving style. Five categories link to the filtered menu. The origin feature links to Benguet traceability and Mt. Apo beans. The subscription feature opens the beans catalog.
+- Changed `index.html`, added `coffeehouse.css` and eight responsive WebPs in `assets/images/` (pour, table, highlands and grind in 720 and 1440 widths). The four scenes are generated illustrations, not documentation of a particular café, person or farm. The pastry is a prop. All 25 products and 66 product files are carried forward. Keep Pages at the repository root. No build or new application dependency.
+- Impeccable, UI UX Pro Max and Frontend Design informed the layout. The cream background was retained intentionally to contrast with the dark green welcome and origin sections. The origin paragraph contrast was corrected during screenshot review.
+- Public verification on 13 December 2026. Pages succeeded. Served HTML matched Git blob `5a79ef38551af8634ad4fa03efb16ab4f7e833a9`. Compared all 74 public WebPs byte-for-byte. Chrome at 320, 390, 768, 1024 and 1440 px showed both first choices without scrolling at 690 px height. Verified restart, all five category links, Benguet batch and subscription links. Local captures of the public homepage are in the parent folder named cafe320.png through cafe1440.png.
+- Repeated the V9.4 public browser checks for 840 complete and 350 partial preferences, Spanish Latte checkout journey, promo, cart limits, subscription controls, 25 detail pages, eight serving pairs, 2× catalog and ten decoded QR destinations. The four-width route and image sweeps logged zero errors. These are Chrome checks with reduced motion, not physical-device or cross-browser certification. Next priorities are real phone and Safari testing, assistive technology review and usability feedback on whether visitors recognize the first two choices as a recommendation guide.
 
 ## 1. Project goal and non-negotiables
 
@@ -17,7 +27,7 @@ KapeKultura is a Filipino specialty-coffee e-commerce UI prototype for an HCI la
 
 ## 2. Current implementation
 
-HTML, CSS, vanilla JavaScript and localStorage are combined in root `index.html`; navigation uses URL hashes such as `#catalog`, `#product/14`, `#cart`, `#checkout`, `#quiz`, `#compare`, `#saved`, `#orders`, `#trace/1`. Traceability applies to bean IDs 1–10, not prepared drinks. GitHub Pages is configured to deploy `main` from `/ (root)`; no build command is needed.
+Root `index.html` contains markup, base styles and vanilla JS with localStorage. `coffeehouse.css` contains the V10 visual layer; navigation uses URL hashes such as `#catalog`, `#product/14`, `#cart`, `#checkout`, `#quiz`, `#compare`, `#saved`, `#orders`, `#trace/1`. Traceability applies to bean IDs 1–10, not prepared drinks. GitHub Pages is configured to deploy `main` from `/ (root)`; no build command is needed.
 
 Existing functions include `products`, `image(x, temp, context)`, `home()`, `catalog()`, `setFilter()`, `catalogResults()`, `productPage()`, `drinkPage()`, `matches()`, `quiz()`, `answer()`, `editAnswer()`, `finishEarly()`, `addCart()`, `editCartLine()`, `totals()`, `drawer()`, `checkout()`, `placeOrder()`, `ordersPage()`, `toggleSubscription()`, `tracePage()`, `render()`, `captureFocus()` and `restoreFocus()`.
 
@@ -57,7 +67,7 @@ The strict V8 assessment was 63/100 (subjective, not the instructor's grade). Ta
 
 Refactor the accumulated CSS overrides and monolithic HTML only after preserving behavior. Prefer simple static modules: `css/design-system.css`, `css/components.css`, `css/animations.css`, `js/products.js`, `js/barista.js`, `js/cart.js`, `js/app.js`, `assets/images/`, `assets/icons/`. A framework migration is optional, not a requirement. No build process is preferred; if using Vite, configure the correct base path and GitHub Pages workflow. Design references: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill and https://github.com/anthropics/skills/tree/main/skills/frontend-design.
 
-## 6. Test evidence and release checklist
+## 6. Previous V9.4 test evidence
 
 ### Completed checks on 13 December 2026
 
@@ -68,7 +78,7 @@ Refactor the accumulated CSS overrides and monolithic HTML only after preserving
 - Tested roast-to-iced filter conflict, filtered customization, removable filters, keyboard temperature selection and focus, browser back/forward, saved and compare views, empty states and hash navigation. Decoded ten rendered QR screenshots with jsQR. Each linked to https://laarne.github.io/kapekultura/#trace/N with the corresponding ID 1–10.
 - QA utilities ran outside the repository. No physical phone, Safari/Firefox, assistive technology, complete keyboard traversal, full WCAG contrast audit or participant usability study. No numeric UX grade assigned. Remaining work includes checking those environments, reviewing individual packaging details against any future brand guidelines and incremental CSS cleanup. GitHub's managed Pages workflow warned about the Node runtime for upload-artifact. The static app has no Node runtime.
 
-**Verified application release** — [faabac7](https://github.com/laarne/kapekultura/actions/runs/48998032922) deployed successfully. Public index.html matched Git blob `57e4a2cc65032803073cc79c0ff32703f25a1bd1`. Repeated public photo, journey, layout and QR checks after the favicon fix. Zero console or HTTP errors recorded in the photo and route sweeps. The following handoff-only commit leaves the application unchanged.
+**Previous V9.4 application release** — [faabac7](https://github.com/laarne/kapekultura/actions/runs/48998032922) deployed successfully. Public index.html matched Git blob `57e4a2cc65032803073cc79c0ff32703f25a1bd1`. Repeated public photo, journey, layout and QR checks after the favicon fix. Zero console or HTTP errors recorded in the photo and route sweeps. The following handoff-only commit leaves the application unchanged.
 
 
 ## 7. Academic deliverables
