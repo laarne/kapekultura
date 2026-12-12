@@ -1,10 +1,9 @@
 # KapeKultura — Development Handoff
 
-**Updated:** 2026-12-12 (Philippines)  
-**Current source:** V9.3, verified from GitHub `main`  
-**Repository:** https://github.com/laarne/kapekultura  
-**Public site:** https://laarne.github.io/kapekultura/  
-**Verified `index.html` blob SHA:** `b426c87d2d0f8a48a642993d6b33cd734653d0ca` (288,646 characters)
+**Updated:** 2026-12-13 (Philippines)
+**Current source:** V9.4 on main, based on V9.3 commit `018bb6690a85313e913cb98cbb3be86586e4ee83`.
+**Repository:** https://github.com/laarne/kapekultura
+**Public site:** https://laarne.github.io/kapekultura/
 
 ## 1. Project goal and non-negotiables
 
@@ -20,23 +19,17 @@ KapeKultura is a Filipino specialty-coffee e-commerce UI prototype for an HCI la
 
 HTML, CSS, vanilla JavaScript and localStorage are combined in root `index.html`; navigation uses URL hashes such as `#catalog`, `#product/14`, `#cart`, `#checkout`, `#quiz`, `#compare`, `#saved`, `#orders`, `#trace/1`. Traceability applies to bean IDs 1–10, not prepared drinks. GitHub Pages is configured to deploy `main` from `/ (root)`; no build command is needed.
 
-Existing functions include `products`, `ASSETS`, `image(x)`, `home()`, `catalog()`, `setFilter()`, `catalogResults()`, `productPage()`, `drinkPage()`, `matches()`, `quiz()`, `answer()`, `editAnswer()`, `finishEarly()`, `addCart()`, `editCartLine()`, `totals()`, `drawer()`, `checkout()`, `placeOrder()`, `ordersPage()`, `toggleSubscription()`, `tracePage()`, `render()`, `captureFocus()` and `restoreFocus()`.
+Existing functions include `products`, `image(x, temp, context)`, `home()`, `catalog()`, `setFilter()`, `catalogResults()`, `productPage()`, `drinkPage()`, `matches()`, `quiz()`, `answer()`, `editAnswer()`, `finishEarly()`, `addCart()`, `editCartLine()`, `totals()`, `drawer()`, `checkout()`, `placeOrder()`, `ordersPage()`, `toggleSubscription()`, `tracePage()`, `render()`, `captureFocus()` and `restoreFocus()`.
 
 Existing features: 10 bean products and 15 prepared drinks; category/search/filter/sort; roast/grind and drink customization; favorites; comparison mode; rule-based barista; editable cart; simulated checkout, receipts and order history; subscription pause/resume; sample batch records with 10 QR codes; responsive navigation and reduced-motion-aware animations.
 
-## 3. P0 — Replace blurry product photography
+## 3. V9.4 photography and interface changes
 
-**Confirmed root cause:** all 25 current product images decode to only 236 × 236 pixels. They were cropped from a single 5 × 5 generated collage. V9.3 only mitigates stretching: it marks legacy photos as `thumbnail`, limits their displayed size and disables their zoom. This does not restore image detail.
-
-The latest `image(x)` looks up `window.KK_HD_PHOTOS?.[x.id]` before falling back to `ASSETS[x.image]`. No external HD asset script is loaded in the verified HTML. A new high-resolution Spanish Latte image was generated in chat, but is not in GitHub. The accompanying `spanish-latte-hd.webp` can be supplied to the next agent as a seed asset for product 14.
-
-Implement permanent fix:
-1. Create actual independent product photos (at least 1000 × 1000 pixels each; use 1024–1536px sources where possible). Do not upscale the old collage or rely on CSS sharpening.
-2. Maintain coherent KapeKultura branding, lighting, backgrounds, framing and product-specific packaging/flavors. Use generated images only as illustrative prototype assets.
-3. Export optimized WebP files to `assets/images/` with stable descriptive names. For example, `spanish-latte-iced.webp`. Aim for roughly 80–180 KB per detailed image, depending on quality. Generate smaller 320–480px thumbnails for catalog cards; use `srcset`/`sizes` or appropriate per-context sources. Keep explicit dimensions, lazy-load below-fold images, and load the initial visible product image promptly.
-4. Update the image resolver and all consumers (catalog, detail, barista, cart, favorites, compare, traceability). Use relative paths compatible with the `/kapekultura/` GitHub Pages subpath. Do not declare 1000px dimensions unless they match the real asset.
-5. For drinks with both hot and iced options, use separate accurate photos and switch when temperature changes. Do not pass off an iced drink photo as hot. Keep the selected state and price intact.
-6. Verify all images load on the deployed site, no 404s, proper aspect ratio, sharp at desktop/mobile/2× pixel density. Remove base64 fallbacks only once replacements are verified.
+- Replaced all 25 collage crops with 33 independently generated illustrative product shots. The eight dual-temperature drinks (11, 12, 14–17, 20, 25) have separate hot and iced photos. These are prototype illustrations, not photographs of real merchandise.
+- `assets/images/` contains 1080 × 1080 WebP files for details and trace pages plus 480 × 480 versions for compact uses. Catalog cards use responsive sources. The resolver derives filenames from the product name and appends a temperature for dual-temperature drinks. Keep the filenames in sync when renaming products. There is no external loader or base64 fallback.
+- Reviewed against Impeccable, UI UX Pro Max and Frontend Design. Kept the existing palette and made the Barista choices the first interaction. Simplified the introduction, aligned typography with the wordmark, increased brand subtitle size, improved mobile category layout and exposed removable filters. Filtered or recommended serving style carries into customization and cart photos.
+- Editing a preference chip preserves subsequent answers in the same product family. Switching families resets dependent answers. Previous still moves through the questions. Merging above 30 items now leaves both original lines intact and shows a warning.
+- No application dependencies, build step, service, storage migration or change to Pages settings.
 
 ### Product ID mapping
 
@@ -48,11 +41,11 @@ Implement permanent fix:
 | 16–20 | Caramel Macchiato; Café Mocha; Cold Brew; Iced Ube Latte; Coconut Latte |
 | 21–25 | Espresso; Coffee Frappe; Orange Espresso Tonic; Flat White; Hazelnut Latte |
 
-## 4. P1 — UX and correctness regression audit
+## 4. P1 — Ongoing regression guidance
 
 The strict V8 assessment was 63/100 (subjective, not the instructor's grade). Target 85+/100 only after retesting. V9 added a compact lighter barista, context-sensitive filters, compare mode, focus restoration, editable cart lines, sticky mobile purchase action, receipts and demo subscription controls. The original V8 issues should not regress.
 
-- Barista: retain hard budget and temperature constraints; do not silently relax them. Allow early results after three answers, editable preference chips and explicit explanations for partial/no matches. V9 currently truncates later answers when editing an earlier answer; consider preserving compatible answers. Keep roast separate from drink strength. Recommendation logic is simulated, not actual AI.
+- Barista: retain hard budget and temperature constraints; do not silently relax them. Allow early results after three answers, editable preference chips and explicit explanations for partial/no matches. Keep compatible preferences when editing a chip. Keep roast separate from drink strength. Recommendation logic is simulated, not actual AI.
 - Catalog: compact search/filter/sort toolbar; avoid conflicting bean/drink filters; maintain selected filter visibility; consistent card alignment and reachable compare action.
 - Product: sensible defaults, correct variant photos, accurate surcharges and quantity totals, sticky mobile CTA that does not cover navigation/content; preserve keyboard focus and scroll position during edits.
 - Cart/checkout: correct cart merging/edit/removal, discount and shipping rules, visible totals, recoverable form validation. Check 30-per-configuration limit and prevent silent quantity loss. Verify confirmation and empty states, receipt details, demo order history and subscription pause/resume. Do not persist actual names, phone numbers, email or delivery addresses.
@@ -66,17 +59,17 @@ Refactor the accumulated CSS overrides and monolithic HTML only after preserving
 
 ## 6. Test evidence and release checklist
 
-Previously reported V9 source-level checks: 840 complete preference combinations, zero out-of-budget or wrong-serving recommendations and zero zero-score results presented as personalized matches; 84 combinations with no budget/serving match; 109 with alternatives only. Retest these cases (and early-result paths) against the current source. These are not real-user usability results.
+### Completed checks on 13 December 2026
 
-Known price test: Spanish Latte ₱165 + Large ₱30 + oat milk ₱25 = ₱220; quantity 2 = ₱440; delivery ₱65 = ₱505. Bean subscription example: ₱380 × 90% = ₱342. Demo shipping is ₱65, free from ₱999 subtotal; WELCOME5 is a simulated 5% discount. Confirm actual behavior against `totals()`.
+- Baseline from main at 018bb66. Local Chrome screenshots before and after at 390 and 1440 px for home, catalog and Spanish Latte are in the parent working folder (before/after prefix, not published). Checked rendered layouts at 320, 390, 768 and 1440 CSS px with reduced motion. No document overflow observed on the routes sampled.
+- GitHub Pages deployed [photos 67b484e](https://github.com/laarne/kapekultura/actions/runs/48997627040) before [storefront 858634a](https://github.com/laarne/kapekultura/actions/runs/48997839474). Compared all 66 public files byte-for-byte with local files using curl. Chrome decoded all 66, opened every product and switched all eight hot/iced pairs at 2×. Reviewed the image set visually. Initial public Chrome run caught a missing default root favicon, resolved by referencing the existing leaf mark at assets/leaf.svg.
+- Barista scoring checked in Chrome for 840 complete and 350 three/four-answer combinations. For full answers, 84 had no eligible coffee and 109 had alternatives only. No observed serving/budget conflicts or zero-score personalized matches. Exercised early finish, chip editing, restart and family switch.
+- Browser journey from homepage Barista to iced Spanish Latte, Large and oat milk at ₱220 each, two for ₱440 and ₱505 delivered. Tested quantity merge/edit/remove, refusal of a 31-item merge and successful 30-item retry, drawer Escape and focus return, reload persistence, WELCOME5, ₱342 bean subscription, free shipping, required-field rejection then successful simulated checkout, receipt, history and pause/resume. Checked representative form values were absent from localStorage.
+- Tested roast-to-iced filter conflict, filtered customization, removable filters, keyboard temperature selection and focus, browser back/forward, saved and compare views, empty states and hash navigation. Decoded ten rendered QR screenshots with jsQR. Each linked to https://laarne.github.io/kapekultura/#trace/N with the corresponding ID 1–10.
+- QA utilities ran outside the repository. No physical phone, Safari/Firefox, assistive technology, complete keyboard traversal, full WCAG contrast audit or participant usability study. No numeric UX grade assigned. Remaining work includes checking those environments, reviewing individual packaging details against any future brand guidelines and incremental CSS cleanup. GitHub's managed Pages workflow warned about the Node runtime for upload-artifact. The static app has no Node runtime.
 
-Before release:
-- [ ] Clone/fetch latest main; capture baseline screenshots and commit SHA.
-- [ ] Test 320, 390, 768 and 1440px viewports, plus real mobile if available.
-- [ ] Verify all routes, direct hash navigation, browser back/forward, refresh persistence, and full home → barista/catalog → customize → cart → checkout → confirmation journey.
-- [ ] Test filter conflicts, recommendation edge cases, cart edits, subscriptions, order history, promo, invalid/empty checkout, QR links and every product image.
-- [ ] Check console, network errors, keyboard navigation, reduced motion and page overflow. Document defects and screenshots; do not mark untested checks passed.
-- [ ] Commit reviewed changes to the existing repository; confirm GitHub Actions Pages deployment success and open the actual public URL. Latest V9.3 deployment not independently reverified in this handoff.
+**Verified application release** — [faabac7](https://github.com/laarne/kapekultura/actions/runs/48998032922) deployed successfully. Public index.html matched Git blob `57e4a2cc65032803073cc79c0ff32703f25a1bd1`. Repeated public photo, journey, layout and QR checks after the favicon fix. Zero console or HTTP errors recorded in the photo and route sweeps. The following handoff-only commit leaves the application unchanged.
+
 
 ## 7. Academic deliverables
 
