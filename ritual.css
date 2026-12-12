@@ -1,0 +1,80 @@
+/* V11: seasonal feature, origin explorer, and order feedback */
+.feature-photo {grid-area:1/2;position:relative;overflow:hidden;min-width:0;background:#a46d75}
+.feature-photo .scene {position:absolute;inset:0;object-fit:cover}
+.seasonal {position:absolute;inset:auto 0 0;display:flex;align-items:end;justify-content:space-between;gap:10px;padding:62px 6% 24px;color:white;background:linear-gradient(transparent,#21130fbb 62%,#21130fe8)}
+.seasonal span {font:normal clamp(24px,2.4vw,38px)/1.2 Georgia,serif}
+.seasonal small {display:block;font:600 14px system-ui;margin-bottom:4px;color:#ffe7c2}
+.seasonal strong {font:600 18px system-ui;padding-bottom:3px}
+.seasonal:focus-visible {outline:3px solid white;outline-offset:-6px}
+.welcome .finder-question h2 {font-size:clamp(21px,1.9vw,28px)}
+.header .brand-lockup img {flex:none}
+.storefront .atlas {display:grid;grid-template-columns:42% 1fr;gap:5%;padding:clamp(26px,4vw,58px);margin-top:64px;align-items:center}
+.islands {position:relative;width:min(100%,300px);margin:auto;aspect-ratio:2/3}
+.islands img {width:100%;height:100%;display:block}
+.islands button {position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:100%;background:#fff9ea;color:#153629;border:2px solid #183d30;font-weight:700}
+.atlas button[aria-pressed=true] {background:var(--caramel);color:#251b12}
+.islands button[aria-pressed=true] {box-shadow:0 0 0 6px #edbf833a}
+.atlas .atlas-copy h2 {color:var(--butter);margin:0 0 12px}
+.atlas p {margin:0 0 12px;line-height:1.55}
+.region-names {display:flex;gap:6px;flex-wrap:wrap;margin:20px 0}
+.region-names button {min-height:44px;border-radius:6px;border:1px solid #acc3aa;color:var(--butter);background:none;padding:7px 12px;font-size:14px}
+.atlas h3 {font:normal 25px Georgia,serif;color:var(--caramel);margin:0 0 8px}
+.atlas :focus-visible {outline:3px solid white;outline-offset:4px}
+.bean-link {border-top:1px solid #ffffff42;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bean-link a {margin:0;font-size:15px}
+.bean-link a:first-child {color:white;text-decoration:none;font-weight:600}
+.bean-link a:hover {text-decoration:underline}
+.bean-link a:last-child {white-space:nowrap;font-size:14px}
+.coffee-help {display:grid;grid-template-columns:35% 1fr;gap:6%;align-items:center;margin:52px 0 12px}
+.coffee-help .sprig {width:100%;height:auto}
+.coffee-help summary {padding:16px 0;cursor:pointer;font-weight:600;line-height:1.45}
+.coffee-help details {border-bottom:1px solid #b8ac98}
+.coffee-help p {margin:0 0 18px;max-width:60ch}
+.coffee-help a {text-decoration:underline;text-underline-offset:3px}
+.cup-preview {max-width:520px;margin:16px auto 0;color:var(--forest)}
+.cup-preview p {font-size:15px;font-weight:600;color:inherit;margin:0 0 12px}
+.cup-preview small {display:block;line-height:1.45;color:var(--muted);font-size:13px}
+.meters {display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:12px}
+.meters>div {display:flex;justify-content:space-between;flex-wrap:wrap;font-size:13px;gap:4px}
+.meters i,.delivery-progress div {height:6px;border-radius:5px;background:#e4dbcd;display:block;flex-basis:100%;overflow:hidden}
+.meters b,.delivery-progress i {display:block;height:100%;background:var(--green);border-radius:5px}
+.meters>div:last-child b {background:#a45926}
+.delivery-progress {font-size:14px;line-height:1.5;color:var(--green);margin:18px 0}
+.delivery-progress div {margin-top:8px}
+#drawer .amount,.grid2 .amount {font-variant-numeric:tabular-nums}
+.grid2 input:focus-visible,.grid2 select:focus-visible {outline:3px solid var(--green);outline-offset:2px}
+@media(max-width:980px){
+ .storefront .atlas {grid-template-columns:36% 1fr;gap:4%}
+ .region-names button {padding:6px 9px}
+}
+@media(max-width:760px){
+ .feature-photo {height:clamp(200px,60vw,340px)}
+ .feature-photo .scene {object-position:50% 44%}
+ .seasonal {padding:38px 5% 12px}
+ .seasonal small {font-size:12px;margin:0}
+ .seasonal strong {font-size:16px}
+ .header .brand-lockup img {width:34px;height:34px}
+ .storefront .atlas {display:flex;flex-direction:column;margin-top:32px;padding:20px 16px 26px}
+ .atlas-copy {width:100%}
+ .islands {width:174px;margin-bottom:12px}
+ .islands button {width:40px;height:40px}
+ .region-names {margin:14px 0}
+ .coffee-help {display:block;margin-top:30px}
+ .coffee-help .sprig {display:block;width:145px;margin:0 auto 14px}
+ .cup-preview {max-width:400px}
+ .meters {gap:14px}
+ .meters>div {display:grid;gap:3px}
+ .cup-preview p {margin-bottom:8px}
+ .cup-preview small {font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .seasonal strong,.menu-category span:last-child,.bean-link a:last-child {transition:transform .28s ease-out}
+ .seasonal:hover strong,.menu-category:hover span:last-child,.bean-link a:hover:last-child {transform:translateX(4px)}
+ .region-names button,.islands button {transition:background-color .25s,color .25s,box-shadow .32s}
+ .coffee-help details[open] p {animation:unfold .32s ease-out}
+ @keyframes unfold {from{opacity:0;transform:translateY(-7px)}}
+}
+@media(prefers-reduced-motion:reduce){
+ html {scroll-behavior:auto}
+ *,*::before,*::after {animation:none!important;transition:none!important}
+}
