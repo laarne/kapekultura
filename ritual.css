@@ -150,3 +150,36 @@
  .finder-results .pick-action .btn {padding-inline:12px}
  .pick-action {gap:4px}
 }
+
+/* Completed guide: shared header and navigation, two aligned content columns. */
+@media(min-width:761px){
+ :is(.finder-inner,.finder-standalone):has(.finder-results){
+   grid-template-columns:minmax(215px,29%) minmax(0,1fr);
+   column-gap:clamp(22px,3vw,40px);row-gap:0;
+ }
+ .finder-session:has(.finder-results),.finder-question:has(.finder-results){display:contents}
+ .finder-session:has(.finder-results) :is(.finder-session-head,.answer-trail,.finder-bottom,.finder-note){
+   grid-column:1/-1;
+ }
+ .finder-session:has(.finder-results) .finder-session-head {grid-row:1;grid-column:2;justify-self:end;margin:0}
+ .finder-session:has(.finder-results) .finder-session-head strong {display:none}
+ .finder-session:has(.finder-results) .result-message {grid-column:1/-1;grid-row:3}
+ .finder-session:has(.finder-results) .finder-bottom {grid-row:5}
+ .finder-session:has(.finder-results) .finder-note {grid-row:6}
+ .finder-session:has(.finder-results) .answer-trail {grid-row:2;margin:6px 0 18px}
+ .finder-session:has(.finder-results) .finder-question h2 {grid-column:1/-1;grid-row:1;margin:0;justify-self:start}
+ :is(.finder-inner,.finder-standalone):has(.finder-results) .maya-host{
+   grid-column:1;grid-row:4;align-self:stretch;display:flex;flex-direction:column;justify-content:center;
+ }
+ .finder-session .finder-results {grid-column:2;grid-row:4;align-self:stretch}
+ .finder-session:has(.finder-results) .finder-bottom {margin-top:14px}
+ .finder-results .chat-match {grid-template-columns:clamp(112px,10vw,134px) minmax(0,1fr) auto;
+   grid-template-areas:"photo info action" "photo reason action";padding:10px;gap:3px 14px}
+ .finder-results .pick-action {flex-direction:column;justify-content:center}
+ .finder-results:not(:has(.chat-match:nth-child(3))) .chat-match {padding:15px}
+
+ :is(.finder-inner,.finder-standalone):has(.chat-match:only-child) .maya-host {padding:14px}
+ :is(.finder-inner,.finder-standalone):has(.chat-match:only-child) .maya-title {display:flex;text-align:left;align-items:center;font-size:26px;justify-content:center;gap:10px}
+ :is(.finder-inner,.finder-standalone):has(.chat-match:only-child) .maya-title .maya-portrait {width:36%;margin:0}
+ :is(.finder-inner,.finder-standalone):has(.finder-results:not(:has(.chat-match:nth-child(3)))) .maya-portrait{width:130px}
+}

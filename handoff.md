@@ -7,7 +7,7 @@
 
 ## Recommendation results and gestures
 
-Results use compact rows with uncropped square thumbnails, match explanations and a visible price and Customize action. On narrow screens the price and action sit under the details. The scoring and eligibility rules are unchanged. Maya reacts once per completed step with a tilt, small cup lift, eyebrow raise, nod or final toast and smile. Early finish uses the final gesture. Reduced motion skips these effects. The new SVG groups are in index.html, gestures in js/motion.js and responsive rules in ritual.css. Both asset query versions were refreshed.
+On screens over 760 px the completed guide shares a title and preference row above Maya and the recommendations. Align both columns at the top and bottom. The mobile layout remains stacked. Local Chrome checks covered both routes, zero through three picks and alternatives at 320, 390, 768, 1051, 1240 and 1440 px. Results use compact rows with uncropped square thumbnails, match explanations and a visible price and Customize action. On narrow screens the price and action sit under the details. The scoring and eligibility rules are unchanged. Maya reacts once per completed step with a tilt, small cup lift, eyebrow raise, nod or final toast and smile. Early finish uses the final gesture. Reduced motion skips these effects. The new SVG groups are in index.html, gestures in js/motion.js and responsive rules in ritual.css. Both asset query versions were refreshed.
 
 Local Chrome checks covered the screenshot preferences at 320, 390, 768, 1051 and 1440 px, all five gestures with motion enabled and disabled, budget edits, early finish, empty results, recommendation combinations and the shopping journey.
 
