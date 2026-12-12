@@ -78,3 +78,18 @@
  html {scroll-behavior:auto}
  *,*::before,*::after {animation:none!important;transition:none!important}
 }
+
+/* Maya rests on the divider above the two text-only choices. */
+.maya-welcome {position:relative;padding-right:32%;display:flow-root;min-height:clamp(148px,13vw,190px)}
+.maya-portrait {display:block;height:auto}
+.maya-welcome .maya-portrait {position:absolute;bottom:0;right:0;width:31%;max-width:158px}
+.welcome .maya-welcome h1 {font-size:clamp(43px,4.9vw,74px)}
+.maya-title {display:flex;align-items:center;gap:16px}
+.maya-title .maya-portrait {width:90px;flex:none}
+@media(max-width:760px){
+ .maya-welcome {min-height:124px;padding-right:31%}
+ .maya-welcome .maya-portrait {max-width:118px;width:30%}
+ .welcome .maya-welcome h1 {font-size:clamp(35px,10vw,48px)}
+ .maya-title .maya-portrait {width:66px}
+ .maya-title {gap:10px}
+}

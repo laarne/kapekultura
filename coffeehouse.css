@@ -30,7 +30,7 @@
   color:var(--butter);
   margin:0;
 }
-.welcome>p {font-size:clamp(16px,1.3vw,20px);line-height:1.55;max-width:40ch;margin:18px 0 32px;color:#f6ead5}
+.maya-welcome p {font-size:clamp(16px,1.3vw,20px);line-height:1.55;max-width:40ch;margin:18px 0 24px;color:#f6ead5}
 .welcome .finder-session {background:none;border:0;border-top:1px solid #ffffff38;border-radius:0;padding:22px 0 0;box-shadow:none}
 .welcome .finder-question {margin:0}
 .welcome .finder-question h2 {font:normal 25px/1.25 Georgia,serif;color:var(--caramel);margin:0 0 16px}
@@ -107,7 +107,7 @@ footer b {color:var(--caramel)}
  .coffeehouse>.scene {height:clamp(158px,54vw,300px);min-height:0;object-position:center 56%}
  .welcome {width:100%;padding:24px 5vw 20px}
  .welcome h1 {font-size:clamp(43px,11vw,60px)}
- .welcome>p {font-size:15px;margin:10px 0 18px}
+ .maya-welcome p {font-size:15px;margin:10px 0 18px}
  .welcome .finder-session {padding-top:14px}
  .welcome .finder-question h2 {font-size:22px;margin-bottom:12px}
  .welcome .visual-replies {grid-template-columns:1fr 1fr;gap:8px}

@@ -27,7 +27,7 @@ const coffeeMotion=(()=>{
       if(changed&&document.querySelector('.coffeehouse')){
         gsap.timeline({defaults:{ease:'power3.out',clearProps:'transform,opacity,clipPath'}})
           .from('.feature-photo .scene',{clipPath:'inset(0 0 0 24%)',opacity:.25,duration:.95})
-          .from('.welcome h1,.welcome>p,.welcome .finder-session',{opacity:.2,y:18,duration:.58,stagger:.09},.05)
+          .from('.welcome h1,.maya-welcome p,.welcome .finder-session',{opacity:.2,y:18,duration:.58,stagger:.09},.05)
           .from('.welcome .visual-choice',{y:9,duration:.45,stagger:.07},.34);
       }
       if(changed||stepChanged){

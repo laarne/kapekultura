@@ -126,7 +126,74 @@ input::placeholder{color:var(--muted)}
 .detail .product-image{width:100%;max-width:520px;max-height:none;aspect-ratio:1;margin-inline:auto}
 .detail .product-image img{width:100%;height:100%;object-fit:cover}
 @media(max-width:760px){.detail .product-image{max-width:400px}}
-</style><link rel="stylesheet" href="coffeehouse.css"><link rel="stylesheet" href="ritual.css"></head><body><a class="skip" href="#main" onclick="document.getElementById('main').focus();return false">Skip to content</a><div class="announcement">Philippine coffee, delivered to your door. <span>Free demo delivery on orders ₱999+</span></div><header class="header"><a href="#home" class="logo brand-lockup"><img src="assets/cup.svg" width="42" height="42" alt=""><span><b>KapeKultura</b><small>PHILIPPINE COFFEE CO.</small></span></a><button class="mobile-nav-toggle" id="mobileNavToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu"><span></span><span></span><span></span></button><nav id="mobileNav" aria-label="Main navigation"><a href="#home">Home</a><a href="#quiz">Ask Maya</a><a href="#catalog">Shop coffee</a><a href="#compare">Compare <span id="compareCount"></span></a><a href="#saved" class="mobile-only">Saved coffees</a><a href="#orders">Demo orders</a></nav><div class="head-actions"><a href="#saved" aria-label="Saved coffees">♡</a><a href="#cart" class="cart-link">Bag <span id="cartCount">0</span></a></div></header><main id="main" tabindex="-1"></main><nav class="mobile-tabs" aria-label="Mobile quick navigation"><a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg>Home</a><a href="#quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H9l-6 4z"/><path d="M7 9h10m-10 4h6"/></svg>Barista</a><a href="#catalog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Shop</a><a href="#cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l2 13H3zM8 9V6a4 4 0 0 1 8 0v3"/></svg>Bag <span class="tab-count" id="mobileCartCount">0</span></a></nav><footer><div><a class="logo" href="#home">KapeKultura<small>PHILIPPINE COFFEE CO.</small></a><p>Salamat. See you over the next cup.</p></div><div><b>Explore</b><a href="#catalog">Coffee collection</a><a href="#quiz">Ask Maya</a><a href="#help">Brewing &amp; demo help</a><a href="#cart">Shopping bag</a><a href="#orders">Demo orders &amp; subscriptions</a></div><div><b>About this store</b><p>Academic prototype with illustrative photography, sample products and simulated orders. No payments are collected.</p></div></footer><div id="toast" role="status" aria-live="polite"></div><dialog id="drawer" aria-label="Shopping bag"></dialog><script src="assets/vendor/gsap-3.13.0.min.js"></script>
+</style><link rel="stylesheet" href="coffeehouse.css"><link rel="stylesheet" href="ritual.css"></head><body><a class="skip" href="#main" onclick="document.getElementById('main').focus();return false">Skip to content</a><div class="announcement">Philippine coffee, delivered to your door. <span>Free demo delivery on orders ₱999+</span></div><header class="header"><a href="#home" class="logo brand-lockup"><img src="assets/cup.svg" width="42" height="42" alt=""><span><b>KapeKultura</b><small>PHILIPPINE COFFEE CO.</small></span></a><button class="mobile-nav-toggle" id="mobileNavToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu"><span></span><span></span><span></span></button><nav id="mobileNav" aria-label="Main navigation"><a href="#home">Home</a><a href="#quiz">Ask Maya</a><a href="#catalog">Shop coffee</a><a href="#compare">Compare <span id="compareCount"></span></a><a href="#saved" class="mobile-only">Saved coffees</a><a href="#orders">Demo orders</a></nav><div class="head-actions"><a href="#saved" aria-label="Saved coffees">♡</a><a href="#cart" class="cart-link">Bag <span id="cartCount">0</span></a></div></header><main id="main" tabindex="-1"></main><nav class="mobile-tabs" aria-label="Mobile quick navigation"><a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg>Home</a><a href="#quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H9l-6 4z"/><path d="M7 9h10m-10 4h6"/></svg>Barista</a><a href="#catalog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Shop</a><a href="#cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l2 13H3zM8 9V6a4 4 0 0 1 8 0v3"/></svg>Bag <span class="tab-count" id="mobileCartCount">0</span></a></nav><footer><div><a class="logo" href="#home">KapeKultura<small>PHILIPPINE COFFEE CO.</small></a><p>Salamat. See you over the next cup.</p></div><div><b>Explore</b><a href="#catalog">Coffee collection</a><a href="#quiz">Ask Maya</a><a href="#help">Brewing &amp; demo help</a><a href="#cart">Shopping bag</a><a href="#orders">Demo orders &amp; subscriptions</a></div><div><b>About this store</b><p>Academic prototype with illustrative photography, sample products and simulated orders. No payments are collected.</p></div></footer><div id="toast" role="status" aria-live="polite"></div><dialog id="drawer" aria-label="Shopping bag"></dialog><template id="mayaArt">
+<svg class="maya-portrait" aria-hidden="true" width="226" height="272" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 226 272" fill="none" stroke="#39231c" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+<title>Maya with a hot cup of coffee</title>
+<style>
+@media (prefers-reduced-motion:no-preference){
+ .eyes {transform-origin:106px 92px;animation:maya-blink 4.7s linear}
+ .lids {animation:maya-smile 4.7s linear}
+ .curl {transform-origin:162px 107px;animation:maya-sway 2.25s ease-in-out 2}
+ .lock {transform-origin:82px 105px;animation:maya-sway 2.15s ease-in-out .13s 2 reverse}
+ .steam path {animation:maya-rise 2s ease-out 2}
+ .steam path+path {animation-delay:.46s}
+ .earring {transform-origin:155px 112px;animation:maya-sway 1.45s ease-in-out 3}
+ @keyframes maya-blink {0%,26%,30%,78%,82%,100%{transform:scaleY(1)}28%,80%{transform:scaleY(.03)}}
+ @keyframes maya-smile {0%,27%,29%,79%,81%,100%{opacity:0}27.7%,28.4%,79.7%,80.4%{opacity:1}}
+ @keyframes maya-sway {0%,100%{transform:rotate(0)}45%{transform:rotate(-6deg)}75%{transform:rotate(2deg)}}
+ @keyframes maya-rise {0%{transform:translate(0,6px);opacity:0}30%{opacity:.95}100%{transform:translate(6px,-20px);opacity:0}}
+}
+</style>
+<!-- Loose curls behind her shoulders -->
+<path fill="#916b58" d="M73 49Q112-1 161 33C189 47 184 90 178 119Q175 137 191 151C202 164 188 181 163 177L89 174Q53 167 69 142C88 116 49 83 73 49Z"/>
+<g class="lock">
+<path fill="#a47d69" d="M72 102Q87 130 68 145C50 163 80 170 65 179Q85 178 78 160Q74 155 87 143L88 115"/>
+<path d="M68 145Q48 162 64 172M79 146Q62 165 84 172"/>
+</g>
+<g class="curl"><path fill="#a47d69" d="M161 101Q179 94 178 116C174 137 205 147 188 165Q186 153 175 148Q190 169 163 176Q176 160 159 145"/>
+<path d="M176 125Q190 144 199 125M171 151Q177 179 152 174"/></g>
+<!-- Neck and collared shirt -->
+<path fill="#fffaf1" d="M107 123L109 152 79 176 128 206 162 163Q138 154 143 108Z"/>
+<path fill="#edac7d" stroke="none" d="M108 129L110 151Q134 136 141 115Z"/>
+<path fill="#fffdf5" d="M42 272L45 226Q45 199 67 189L96 171 112 187 147 158 191 181Q209 188 207 217L201 272"/>
+<path fill="#fffdf5" d="M108 149L91 164 78 189 109 176 111 195 129 177 147 189 164 163 148 150 111 183Z"/>
+<path d="M110 176L108 155M172 211Q183 191 195 193M61 199L70 218"/>
+<!-- Olive canvas apron -->
+<path fill="#79834e" d="M62 218Q70 184 90 166L97 163Q77 186 73 216M135 219Q146 183 167 166L175 170Q154 191 148 221"/>
+<path fill="#778350" d="M67 203L160 212 148 272H47Z"/>
+<path d="M76 213L144 220M122 226L156 229" stroke-width="1.6"/>
+<path stroke="#f6d69b" d="M88 254q-3-17 16-21 2 18-16 21m0 0 10-14"/>
+<!-- Face and swept fringe -->
+<path fill="#fffaf1" d="M70 73Q72 33 121 35L167 62 154 108Q141 129 109 137C99 140 75 123 71 110Q67 96 70 73Z"/>
+<path fill="#a27c69" d="M71 106Q49 92 62 62C76 28 104 1 137 14Q148 17 152 25C188 26 193 80 172 117L151 126 153 90Q133 73 125 40Q88 37 71 87Z"/>
+<path d="M72 102Q39 91 62 56Q98-4 131 15M78 69Q85 48 106 32M127 29Q139 21 153 29M140 16Q148 19 149 24M127 44Q132 83 158 93M146 59Q154 77 166 81M180 49Q196 89 176 119" stroke-width="1.65"/>
+<path fill="#fffaf1" d="M147 96C154 79 173 88 166 104Q162 113 151 113"/>
+<path stroke="#ca865b" d="M155 99Q159 92 163 99"/>
+<path fill="#f4c059" class="earring" d="M154 111Q159 109 158 115L156 125Q152 128 152 123Z"/>
+<g fill="#f7d6c0" stroke="none"><ellipse cx="81" cy="107" rx="8" ry="9"/><ellipse cx="132" cy="108" rx="11" ry="10"/></g>
+<path d="M77 71Q83 67 90 71M113 72Q120 69 127 73" stroke="#966d57"/>
+<g class="eyes">
+<path d="M77 88Q83 78 91 87M115 88Q125 77 135 89"/>
+<g fill="#40251b" stroke="none"><ellipse cx="86" cy="92" rx="4.8" ry="7.5"/><ellipse cx="124" cy="93" rx="5.4" ry="7.6"/></g>
+<path stroke="#fffdf5" stroke-width="2.5" d="M87 89h.2M125 90h.2"/>
+</g>
+<path class="lids" opacity="0" d="M79 93Q85 88 91 93M117 93Q124 87 132 93"/>
+<path d="M95 116Q102 118 111 113" stroke="#cf8155"/>
+<!-- Mug, hand and rolled sleeve -->
+<path fill="#fffaf1" d="M157 257L122 250 92 229Q83 218 72 221L52 227 54 251 83 254 112 272H159Z"/>
+<path fill="#fffdf5" d="M199 193Q174 219 149 248L130 246 119 272H202"/>
+<path d="M146 251Q156 263 164 262L189 254M184 210L162 236"/>
+<path d="M56 226Q87 212 79 239Q77 249 56 246" stroke-width="7"/>
+<path d="M56 226Q87 212 79 239Q77 249 56 246" stroke="#70716c" stroke-width="3"/>
+<path fill="#676967" d="M10 216Q10 251 18 256Q35 263 55 256Q62 251 63 216Z"/>
+<ellipse cx="36.5" cy="216" rx="26.5" ry="5.5" fill="#fff7df"/>
+<path fill="#67402b" stroke="none" d="M15 218Q34 211 58 218Q37 223 15 218"/>
+<path fill="#fffaf1" d="M94 233Q82 218 72 218Q62 218 61 225L60 246Q62 253 78 252L94 261"/>
+<path stroke="#d69362" d="M62 228L70 229M62 235L71 237M61 242L68 244"/>
+<g class="steam" stroke="#d8b488" stroke-width="3"><path d="M28 205C15 192 41 188 28 174"/><path d="M42 201Q37 195 45 188T46 175"/></g>
+</svg>
+</template>
+<script src="assets/vendor/gsap-3.13.0.min.js"></script>
 <script src="js/motion.js"></script>
 <script src="js/coffeehouse.js"></script>
 <script>'use strict';
@@ -183,6 +250,10 @@ function scene(name,alt){
     ${hero?'fetchpriority="high"':'loading="lazy"'}>`;
 }
 
+function mayaPortrait(){
+  return $('mayaArt').innerHTML;
+}
+
 function home(){
   const categories=[['Beans',1,'Coffee beans'],['Hot',13,'Hot coffee'],['Iced',14,'Iced coffee'],['Cold',18,'Cold brew'],['Blended',22,'Blended drinks']];
   const welcome=`<section class="coffeehouse">
@@ -191,11 +262,11 @@ function home(){
       <a class="seasonal" href="#product/19" onclick="openProduct(19);return false"><span><small>Seasonal special</small>Iced Ube Latte</span><strong>${money(p(19).price)} ↗</strong></a>
     </div>
     <div class="welcome">
-      <h1>Kape tayo.</h1>
-      <p>From Benguet beans to iced ube lattes, there’s a little of the Philippines in every cup.</p>
+      <div class="maya-welcome">${mayaPortrait()}<h1>Kape tayo.</h1>
+      <p>From Benguet beans to iced ube lattes, there’s a little of the Philippines in every cup.</p></div>
       ${quiz(true)}
     </div></section>`;
-  return `${quizStep?`<section class="finder-band"><div class="finder-inner"><div class="finder-top"><h1>Maya, your personal barista</h1></div>${quiz(true)}</div></section>`:welcome}
+  return `${quizStep?`<section class="finder-band"><div class="finder-inner"><div class="finder-top"><h1 class="maya-title">${mayaPortrait()}Maya, your personal barista</h1></div>${quiz(true)}</div></section>`:welcome}
     <section class="wrap storefront">
       <div class="sectionhead"><h2>House favorites</h2><a class="link" href="#catalog" onclick="browse();return false">Full menu →</a></div>
       <div class="products home-products">${[14,13,23,1].map(id=>card(p(id))).join('')}</div>
@@ -302,7 +373,7 @@ const rank=list=>list.map(x=>{const hits=x.notes.filter(n=>wanted.some(w=>w.toLo
 const ranked=rank(eligible),relevant=ranked.filter(r=>r.score>0),neutral=!wanted.length&&strength==='No preference',grind={'French press':'Coarse','Espresso machine':'Fine','Pour over':'Medium-fine','Cold brew':'Coarse','Coffee maker':'Medium'}[temp]||'Whole bean';
 return {ranked:(neutral?ranked:relevant).slice(0,3),alternatives:(!neutral&&!relevant.length?ranked.slice(0,3):[]),grind,bean,wanted,roast,budget,empty:!eligible.length,neutral};}
 function quiz(embedded=false){const qs=conversation(),done=quizStep>=qs.length,current=qs[quizStep];let results='';if(done){const r=matches(),list=r.ranked.length?r.ranked:r.alternatives;results=`<div class="result-message"><p>${r.empty?'No coffee matches that serving style and budget. I won’t suggest something over your budget without your permission.':r.alternatives.length?'I found choices within your budget, but none matches your chosen flavor or '+(r.bean?'roast':'strength')+'. These are alternatives, not personalized matches.':r.neutral?'Here are some affordable choices for your serving preference.': 'I picked these based on the tastes we talked about. Look below each pick to see what matched.'}</p>${r.empty?'<button class="btn" onclick="editAnswer(4)">Change budget</button> <button class="btn secondary" onclick="editAnswer(1)">Change serving preference</button>':''}</div><div class="finder-results">${list.map(({x,hits,strengthMatch,score},i)=>`<article class="panel match chat-match">${image(x,answers[1])}<div><div class="eyebrow">${!score?(r.neutral?'Browse option':'Alternative — no taste match'):i===0?'Closest match':'Also worth trying'}</div><h3>${x.name}</h3><p>${x.notes.join(' · ')}<br>${r.bean?x.roast+' roast · '+r.grind+' grind':x.temps.join(' / ')+' · '+x.strength}</p><b>${money(x.price)} / ${unit(x)}</b><p class="small">${hits.length?'Flavor match: '+hits.join(', ')+'. ':r.wanted.length?'Selected flavor not matched. ':''}${strengthMatch?'Matches your preferred '+(r.bean?'roast':'strength')+'.':answers[3]!=='No preference'?'Preferred '+(r.bean?'roast':'strength')+' not matched.':''}</p><button class="btn" onclick="openProduct(${x.id},'${r.grind}','${answers[1]}')">Customize →</button></div></article>`).join('')}</div>`;}
-return `${embedded?'<div class="finder-session">':'<section class="wrap finder-standalone"><h1>Maya, your personal barista</h1><div class="finder-session">'}${quizStep?'<div class="finder-session-head"><strong>Your preferences</strong><button class="link" onclick="restartQuiz()">Start over</button></div>':''}${quizStep?`<div class="answer-trail" aria-label="Your preferences">${answers.slice(0,quizStep).map((a,i)=>`<button class="answer-edit" onclick="editAnswer(${i})" aria-label="Edit preference: ${esc(a)}">${esc(a)} <span aria-hidden="true">✎</span></button>`).join('')}</div>`:''}<div class="finder-question"><h2 tabindex="-1">${done?'Your coffee picks':embedded&&!quizStep?'Kumusta! I’m Maya, your barista.':current[0]}</h2>${done?results:`${quizStep?'<p class="barista-reaction">'+replyText(quizStep-1,answers[quizStep-1])+'</p>':''}<div class="quick-replies ${quizStep===0?'visual-replies':''}">${current[1].map((v,i)=>quizStep===0?`<button class="choice visual-choice" onclick="answer(${i})">${embedded?'':image(p(i===0?1:14),'Iced','intro')}<span><strong>${i===0?'Brew at home':'Order a drink'}</strong><small>${i===0?'Beans and blends':'Hot, iced, cold or blended'}</small></span><span class="choice-arrow">→</span></button>`:`<button class="choice" onclick="answer(${i})">${esc(v)}<span aria-hidden="true">→</span></button>`).join('')}</div>`}</div><div class="finder-bottom"><button class="link" onclick="backQuiz()">${quizStep?'← Previous':'Browse menu →'}</button><div class="step-dots" aria-label="Preference progress">${qs.map((q,i)=>`<span class="${i<quizStep?'complete':i===quizStep?'current':''}"></span>`).join('')}</div>${!done&&quizStep>=3&&!answers[4]?'<button class="link early-results" onclick="finishEarly()">See picks now →</button>':`<span class="small">${done?'Ready':quizStep+1+' of '+qs.length}</span>`}</div><div class="finder-note">Demo barista · Recommendations follow preset rules.</div></div>${embedded?'':'</section>'}`}
+return `${embedded?'<div class="finder-session">':'<section class="wrap finder-standalone"><h1 class="maya-title">'+mayaPortrait()+'Maya, your personal barista</h1><div class="finder-session">'}${quizStep?'<div class="finder-session-head"><strong>Your preferences</strong><button class="link" onclick="restartQuiz()">Start over</button></div>':''}${quizStep?`<div class="answer-trail" aria-label="Your preferences">${answers.slice(0,quizStep).map((a,i)=>`<button class="answer-edit" onclick="editAnswer(${i})" aria-label="Edit preference: ${esc(a)}">${esc(a)} <span aria-hidden="true">✎</span></button>`).join('')}</div>`:''}<div class="finder-question"><h2 tabindex="-1">${done?'Your coffee picks':embedded&&!quizStep?'Kumusta! I’m Maya, your barista.':current[0]}</h2>${done?results:`${quizStep?'<p class="barista-reaction">'+replyText(quizStep-1,answers[quizStep-1])+'</p>':''}<div class="quick-replies ${quizStep===0?'visual-replies':''}">${current[1].map((v,i)=>quizStep===0?`<button class="choice visual-choice" onclick="answer(${i})">${embedded?'':image(p(i===0?1:14),'Iced','intro')}<span><strong>${i===0?'Brew at home':'Order a drink'}</strong><small>${i===0?'Beans and blends':'Hot, iced, cold or blended'}</small></span><span class="choice-arrow">→</span></button>`:`<button class="choice" onclick="answer(${i})">${esc(v)}<span aria-hidden="true">→</span></button>`).join('')}</div>`}</div><div class="finder-bottom"><button class="link" onclick="backQuiz()">${quizStep?'← Previous':'Browse menu →'}</button><div class="step-dots" aria-label="Preference progress">${qs.map((q,i)=>`<span class="${i<quizStep?'complete':i===quizStep?'current':''}"></span>`).join('')}</div>${!done&&quizStep>=3&&!answers[4]?'<button class="link early-results" onclick="finishEarly()">See picks now →</button>':`<span class="small">${done?'Ready':quizStep+1+' of '+qs.length}</span>`}</div><div class="finder-note">Demo barista · Recommendations follow preset rules.</div></div>${embedded?'':'</section>'}`}
 function focusQuestion(){const q=document.querySelector('.finder-question h2');if(q){q.focus({preventScroll:true});if(q.getBoundingClientRect().top<90)q.scrollIntoView({block:'start'});}}
 function answer(i){const q=conversation()[quizStep];if(!q||!q[1][i])return;
   const value=q[1][i];

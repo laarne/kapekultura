@@ -5,13 +5,17 @@
 **Repository:** https://github.com/laarne/kapekultura
 **Public site:** https://laarne.github.io/kapekultura/
 
+## Maya illustration follow-up
+
+The user approved an illustrated Maya based on a supplied reference, while avoiding photorealistic people. The inline SVG template in index.html is shared by home, active questions and #quiz. The character blinks, her hair and earring sway, and steam rises from the mug. Motion settles within 4.7 seconds per render. Keep both homepage buttons text-only. Local Chrome checks at 320–1440 px included layout and guide entry. Five sampled portrait frames were identical in reduced motion and distinct with normal motion. A standalone SVG image failed the reduced-motion check, so keep the artwork inline.
+
 ## V11 — Iced ube and coffee origins
 
 Homepage follow-up: removed the bean and cup icons from the two initial Barista choices and centered the labels in index.html and coffeehouse.css. Verified both choices and restart locally in Chrome at 320, 390, 768 and 1440 px. The standalone guide retains its photos.
 
 [Application commit 20d6c25](https://github.com/laarne/kapekultura/commit/20d6c25) · [Pages workflow](https://github.com/laarne/kapekultura/actions/runs/49001040424)
 
-- Keep the site product-led. The user prefers to avoid generated people. No portraits or human scenes are displayed. The old pour and grind files remain unused from V10. Maya is a fictional rule-based guide, with no avatar or chat service. The seasonal feature links to the existing ₱180 Iced Ube Latte. House picks are editorial, with no invented bestseller rankings.
+- Keep the site product-led. The user prefers to avoid generated people. No portraits or human scenes are displayed. The old pour and grind files remain unused from V10. Maya is a fictional rule-based guide with a hand-drawn avatar and no chat service. The seasonal feature links to the existing ₱180 Iced Ube Latte. House picks are editorial, with no invented bestseller rankings.
 - Added a cup-and-leaf mark, illustrated coffee branch, interactive regional map, brew and demo FAQ (#help), live drink profile, related drinks by flavor overlap and a shipping progress bar. Strength is a taste descriptor. No measured caffeine or sugar data is available. The nine single-origin beans link to their details and sample records. The house blend is intentionally not pinned. Regional markers are approximate. Outline adapted from [Natural Earth 1:50m](https://www.naturalearthdata.com/about/terms-of-use/).
 - Application files include index.html, ritual.css, js/coffeehouse.js, js/motion.js, assets/cup.svg, assets/philippines.svg, assets/images/ube-720.webp and ube-1440.webp. The locally hosted assets/vendor/gsap-3.13.0.min.js retains the [GSAP license notice](https://gsap.com/standard-license/). No CDN, build, framework or new storage keys. CSS and GSAP motion respect the system setting. Scroll reveals use IntersectionObserver, and route changes clean up active animations.
 - Live verification on 13 December 2026. Pages succeeded and HTML matched blob `1b998d9fcf7f55066ac1fa56167f7faefd62d2cc`. Compared 76 public WebPs with the local files including four unused legacy scenes/sizes. Verified all 66 product decodes, 25 product routes, eight temperature pairs, 2× catalog, 10 QR destinations, 840 complete and 350 partial preference combinations, shopping journey, promo, cart limits, subscription controls and checkout. No errors logged in the photo or route sweeps. Checked home, menu and restart at 320, 390, 768, 1024 and 1440 px, plus the four-width route suite.
