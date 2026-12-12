@@ -83,3 +83,42 @@ const coffeeMotion=(()=>{
     saved(){run(()=>enter('.favorite.saved:focus',{scale:.7,ease:'back.out(3)'}))}
   };
 })();
+
+// The SVG faces opposite directions in the welcome and the guide.
+const mayaEyes=(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  let pupils,point,frame;
+  function update(){
+    frame=0;
+    if(!pupils)return;
+    if(!point||reduce.matches){
+      pupils.style.removeProperty('transform');
+      return;
+    }
+    const svg=pupils.ownerSVGElement;
+    const matrix=svg.getScreenCTM();
+    if(!matrix||!matrix.a||!matrix.d)return;
+    const center=new DOMPoint(105,92).matrixTransform(matrix);
+    const dx=point.x-center.x,dy=point.y-center.y;
+    const distance=Math.hypot(dx,dy,76);
+    const x=4.1*Math.sign(matrix.a)*dx/distance;
+    const y=2.7*Math.sign(matrix.d)*dy/distance;
+    pupils.style.transform=`translate(${x}px,${y}px)`;
+  }
+  function schedule(){
+    if(pupils&&!frame)frame=requestAnimationFrame(update);
+  }
+  function rest(){point=null;schedule()}
+  document.addEventListener('pointermove',event=>{
+    if(event.pointerType==='touch'||reduce.matches)return;
+    point={x:event.clientX,y:event.clientY};
+    schedule();
+  },{passive:true});
+  document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')rest()});
+  document.documentElement.addEventListener('pointerleave',rest);
+  window.addEventListener('blur',rest);
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule);
+  reduce.addEventListener('change',rest);
+  return {refresh(){pupils=document.querySelector('#main .maya-gaze');schedule()}};
+})();

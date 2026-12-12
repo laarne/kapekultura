@@ -84,12 +84,39 @@
 .maya-portrait {display:block;height:auto}
 .maya-welcome .maya-portrait {position:absolute;bottom:0;right:0;width:31%;max-width:158px}
 .welcome .maya-welcome h1 {font-size:clamp(43px,4.9vw,74px)}
-.maya-title {display:flex;align-items:center;gap:16px}
-.maya-title .maya-portrait {width:90px;flex:none}
 @media(max-width:760px){
  .maya-welcome {min-height:124px;padding-right:31%}
  .maya-welcome .maya-portrait {max-width:118px;width:30%}
  .welcome .maya-welcome h1 {font-size:clamp(35px,10vw,48px)}
- .maya-title .maya-portrait {width:66px}
- .maya-title {gap:10px}
+}
+
+/* Keep Maya facing the current question. */
+.maya-title .maya-portrait {transform:scaleX(-1);width:min(80%,210px);margin:0 auto 18px;border-bottom:1px solid #edbf8385}
+.maya-gaze {transition:transform 110ms ease-out}
+.finder-band {padding-block:36px}
+.finder-inner,.wrap.finder-standalone {display:grid;grid-template-columns:minmax(216px,28%) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:center}
+.maya-host {background:var(--forest);border-radius:16px;text-align:center;padding:24px 18px 30px;align-self:start}
+.maya-host .maya-title {font:normal 36px/1 Georgia,serif;color:var(--butter);margin:0}
+.maya-title small {display:block;font:600 14px/1.5 system-ui;color:var(--caramel);margin-top:5px;letter-spacing:0}
+.maya-host p {font-size:16px;line-height:1.45;color:var(--butter);margin:16px auto 0;max-width:27ch}
+.finder-inner .finder-session,.finder-standalone .finder-session {min-width:0;background:none;border:0;padding:0}
+.finder-inner .finder-question h2,.finder-standalone .finder-question h2 {font-size:clamp(24px,2.5vw,36px);margin:0 0 22px;text-wrap:balance}
+.finder-session-head strong {font-size:15px}
+.finder-inner .quick-replies:not(.visual-replies),.finder-standalone .quick-replies:not(.visual-replies) {grid-template-columns:repeat(2,minmax(0,1fr))}
+.finder-session .quick-replies:not(.visual-replies) .choice {min-height:58px;background:var(--white);border-color:#d6c6ae}
+.finder-session .quick-replies:not(.visual-replies) .choice:is(:hover,:focus-visible) {background:var(--forest);color:white}
+.finder-session .quick-replies .choice:is(:hover,:focus-visible) span[aria-hidden] {color:inherit}
+.finder-inner .finder-bottom {border-color:#cebea6;margin-top:20px}
+.finder-inner .finder-results,.finder-standalone .finder-results {grid-template-columns:1fr}
+@media(max-width:760px){
+ .finder-band {padding-block:16px 20px}
+ .finder-inner,.wrap.finder-standalone {grid-template-columns:1fr;gap:14px}
+ .maya-host {text-align:left;padding:14px 12px 14px 114px;position:relative;min-height:124px;display:flex;justify-content:center;flex-direction:column}
+ .maya-host .maya-title {font-size:26px}
+ .maya-title small {font-size:12px;margin-top:2px}
+ .maya-title .maya-portrait {position:absolute;left:6px;bottom:0;width:102px;margin:0;border:0}
+ .maya-host p {font-size:14px;margin:6px 0 0;max-width:none}
+ .finder-inner .finder-question h2,.finder-standalone .finder-question h2 {font-size:23px;margin-bottom:14px}
+ .finder-session .quick-replies:not(.visual-replies) .choice {padding:10px;font-size:14px;gap:4px}
+ .finder-inner .finder-bottom {margin-top:12px}
 }
