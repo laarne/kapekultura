@@ -5,6 +5,12 @@
 **Repository:** https://github.com/laarne/kapekultura
 **Public site:** https://laarne.github.io/kapekultura/
 
+## Recommendation results and gestures
+
+Results use compact rows with uncropped square thumbnails, match explanations and a visible price and Customize action. On narrow screens the price and action sit under the details. The scoring and eligibility rules are unchanged. Maya reacts once per completed step with a tilt, small cup lift, eyebrow raise, nod or final toast and smile. Early finish uses the final gesture. Reduced motion skips these effects. The new SVG groups are in index.html, gestures in js/motion.js and responsive rules in ritual.css. Both asset query versions were refreshed.
+
+Local Chrome checks covered the screenshot preferences at 320, 390, 768, 1051 and 1440 px, all five gestures with motion enabled and disabled, budget edits, early finish, empty results, recommendation combinations and the shopping journey.
+
 ## Maya cache fix
 
 Reproduced the missing green panel, joined heading and missing eye tracking by serving the previous styles and motion script with new HTML. Versioned both app stylesheets and both local application scripts in index.html. Update the corresponding ?v= content hash whenever editing these files. Recheck with old unversioned assets cached as well as a fresh browser. Touch and reduced motion intentionally keep a resting gaze.

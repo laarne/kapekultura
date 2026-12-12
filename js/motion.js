@@ -64,6 +64,24 @@ const coffeeMotion=(()=>{
   }
   return {
     render,
+    react(step){
+      // One small gesture per answer, independent of the blinking and gaze layers.
+      const poses=[
+        null,
+        ['.maya-head',{rotation:3,transformOrigin:'50% 90%'}],
+        ['.maya-cup',{y:-7,x:2}],
+        ['.maya-brows',{y:-3}],
+        ['.maya-head',{y:4,rotation:-2,transformOrigin:'50% 90%'}],
+        ['.maya-cup',{y:-10,x:-3}]
+      ];
+      const [selector,pose]=poses[step];
+      const target=document.querySelector('.maya-host '+selector);
+      if(!target)return;
+      run(()=>{
+        gsap.to(target,{...pose,duration:.29,repeat:1,yoyo:true,ease:'sine.inOut'});
+        if(step===5)gsap.to('.maya-host .maya-smile-line',{scaleX:1.28,scaleY:1.5,transformOrigin:'center',duration:.42,repeat:1,yoyo:true});
+      });
+    },
     region(){run(()=>{
       enter('.islands button[aria-pressed=true]',{scale:.65,ease:'back.out(2)'});
       enter('#regionalBeans h3,#regionalBeans p,.bean-link',{opacity:.3,x:12,stagger:.035});

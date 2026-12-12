@@ -120,3 +120,33 @@
  .finder-session .quick-replies:not(.visual-replies) .choice {padding:10px;font-size:14px;gap:4px}
  .finder-inner .finder-bottom {margin-top:12px}
 }
+
+/* Keep the entire bag or drink visible at every result width. */
+.finder-results .chat-match {
+ display:grid;grid-template-columns:clamp(112px,11vw,152px) minmax(0,1fr) auto;
+ grid-template-areas:"photo info action" "photo reason action";
+ column-gap:18px;row-gap:6px;align-items:center;align-content:center;
+ padding:13px;border:1px solid #ddcfba;border-radius:12px;background:var(--white);
+}
+.finder-results .chat-match img {grid-area:photo;aspect-ratio:1;width:100%;height:auto;max-height:none;object-fit:contain}
+.pick-info {grid-area:info;align-self:end}
+.pick-label {color:var(--green);font-size:13px;font-weight:650}
+.pick-info h3 {font:600 clamp(19px,1.6vw,23px)/1.18 Georgia,serif;margin:3px 0 6px;color:var(--coffee)}
+.chat-match .pick-info p,.chat-match .pick-reason {margin:2px 0;font-size:14px;line-height:1.4}
+.chat-match .pick-reason {grid-area:reason;align-self:start;color:var(--forest);font-size:13px}
+.pick-action {grid-area:action;display:flex;flex-direction:column;gap:12px;align-items:center;font-size:18px;white-space:nowrap}
+.pick-action small {font-weight:400;font-size:13px;color:var(--muted)}
+.finder-results .pick-action .btn {margin:0;min-height:44px;width:auto;padding:10px 16px;font-size:14px}
+.finder-session:has(.finder-results) .finder-question h2 {margin-bottom:14px}
+.finder-session:has(.finder-results) .answer-trail {margin-bottom:12px}
+@media(max-width:1050px){
+ .finder-results .chat-match {grid-template-columns:100px minmax(0,1fr);grid-template-areas:"photo info" "reason reason" "action action";gap:9px 12px}
+ .pick-action {flex-direction:row;justify-content:space-between}
+}
+@media(max-width:500px){
+ .finder-results .chat-match {grid-template-columns:29% minmax(0,1fr);padding:10px;gap:7px 10px}
+ .chat-match .pick-info p {font-size:13px}
+ .pick-info h3 {font-size:18px}
+ .finder-results .pick-action .btn {padding-inline:12px}
+ .pick-action {gap:4px}
+}
