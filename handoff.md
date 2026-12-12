@@ -5,6 +5,10 @@
 **Repository:** https://github.com/laarne/kapekultura
 **Public site:** https://laarne.github.io/kapekultura/
 
+## Maya cache fix
+
+Reproduced the missing green panel, joined heading and missing eye tracking by serving the previous styles and motion script with new HTML. Versioned both app stylesheets and both local application scripts in index.html. Update the corresponding ?v= content hash whenever editing these files. Recheck with old unversioned assets cached as well as a fresh browser. Touch and reduced motion intentionally keep a resting gaze.
+
 ## Maya illustration follow-up
 
 The user approved an illustrated Maya based on a supplied reference, while avoiding photorealistic people. The inline SVG template in index.html is shared by home, active questions and #quiz. The character blinks, her hair and earring sway, and steam rises from the mug. The introductory animation settles within 4.7 seconds per render. Mouse and pen movement continue to direct the pupils. The guide mirrors Maya to face the choices and places her response beside them. The welcome keeps the original orientation. js/motion.js uses the live SVG transform to account for mirroring, scale and scroll. Touch, pointer exit, window blur and reduced motion restore a resting gaze. Chrome checks covered all four gaze directions, exit, reduced motion and both guide layouts at 320, 390, 768 and 1440 px. The local shopping journey also passed. Keep both homepage buttons text-only. Local Chrome checks at 320–1440 px included layout and guide entry. Five sampled portrait frames were identical in reduced motion and distinct with normal motion. A standalone SVG image failed the reduced-motion check, so keep the artwork inline.
