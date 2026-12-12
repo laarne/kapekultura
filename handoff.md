@@ -7,6 +7,8 @@
 
 ## V11 — Iced ube and coffee origins
 
+Homepage follow-up: removed the bean and cup icons from the two initial Barista choices and centered the labels in index.html and coffeehouse.css. Verified both choices and restart locally in Chrome at 320, 390, 768 and 1440 px. The standalone guide retains its photos.
+
 [Application commit 20d6c25](https://github.com/laarne/kapekultura/commit/20d6c25) · [Pages workflow](https://github.com/laarne/kapekultura/actions/runs/49001040424)
 
 - Keep the site product-led. The user prefers to avoid generated people. No portraits or human scenes are displayed. The old pour and grind files remain unused from V10. Maya is a fictional rule-based guide, with no avatar or chat service. The seasonal feature links to the existing ₱180 Iced Ube Latte. House picks are editorial, with no invented bestseller rankings.

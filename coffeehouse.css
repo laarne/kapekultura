@@ -36,6 +36,8 @@
 .welcome .finder-question h2 {font:normal 25px/1.25 Georgia,serif;color:var(--caramel);margin:0 0 16px}
 .welcome .visual-replies {grid-template-columns:1fr 1fr;gap:10px}
 .welcome .quick-replies .visual-choice {
+  justify-content:center;
+  text-align:center;
   min-height:80px;
   padding:14px;
   border-radius:8px;
@@ -44,7 +46,6 @@
   color:var(--forest);
   border:1px solid var(--butter);
 }
-.welcome .visual-choice svg {flex:none}
 .welcome .visual-choice strong {font-size:16px}
 .welcome .visual-choice small {font-size:12px;margin-top:4px}
 .welcome .visual-choice .choice-arrow,.welcome .step-dots {display:none}
@@ -94,12 +95,10 @@ footer .logo {font:600 30px Georgia,serif}
 footer .logo small {font-size:11px;color:var(--caramel)}
 footer b {color:var(--caramel)}
 @media(max-width:1100px){
- .welcome .visual-choice svg {display:none}
  .storefront .home-products {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:900px){
  .welcome .visual-replies {grid-template-columns:1fr}
- .welcome .visual-choice svg {display:block}
  .welcome .quick-replies .visual-choice {min-height:56px;padding:10px}
  .welcome .visual-choice small {display:none}
 }
@@ -114,7 +113,6 @@ footer b {color:var(--caramel)}
  .welcome .visual-replies {grid-template-columns:1fr 1fr;gap:8px}
  .welcome .quick-replies .visual-choice {gap:7px;justify-content:center;padding:8px 3px}
  .welcome .visual-choice strong {font-size:14px}
- .welcome .visual-choice svg {width:22px;height:22px}
  .wrap.storefront {padding-block:28px 34px}
  .storefront .home-products {gap:24px 12px}
  .storefront .sectionhead {margin-bottom:14px}
@@ -127,7 +125,6 @@ footer b {color:var(--caramel)}
  .story p {font-size:15px}
  footer {padding-block:36px;gap:24px}
 }
-@media(max-width:360px){.welcome .visual-choice svg {display:none}}
 
 /* Keep edited preferences distinct from the next question. */
 .finder-band .answer-trail,.finder-standalone .answer-trail {margin-bottom:20px}
