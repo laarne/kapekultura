@@ -5,7 +5,11 @@
 **Repository:** https://github.com/laarne/kapekultura
 **Public site:** https://laarne.github.io/kapekultura/
 
-## Recommendation results and gestures
+## Guide navigation update
+
+Removed the editable chip strip. Opening choices still enter the guide immediately. From step two onward, select an answer and press Next or See picks. Previous keeps the selected answers, including from results. Switching product family clears incompatible answers. Step four still supports early finish. Reactions now pair a head, cup, brow or smile animation with an accent based on the answer and product family. The final result keeps the celebratory toast. Respect reduced motion. Local Chrome checks covered both routes and families at 320, 390, 768, 1240 and 1440 px, answer edits, early finish, animation and checkout. Update old QA scripts that called answer(i) for every step to use selectReply(i) and advanceQuiz() after the first choice.
+
+## Previous recommendation results and gestures
 
 On screens over 760 px the completed guide shares a title and preference row above Maya and the recommendations. Align both columns at the top and bottom. The mobile layout remains stacked. Local Chrome checks covered both routes, zero through three picks and alternatives at 320, 390, 768, 1051, 1240 and 1440 px. Results use compact rows with uncropped square thumbnails, match explanations and a visible price and Customize action. On narrow screens the price and action sit under the details. The scoring and eligibility rules are unchanged. Maya reacts once per completed step with a tilt, small cup lift, eyebrow raise, nod or final toast and smile. Early finish uses the final gesture. Reduced motion skips these effects. The new SVG groups are in index.html, gestures in js/motion.js and responsive rules in ritual.css. Both asset query versions were refreshed.
 

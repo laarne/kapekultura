@@ -32,7 +32,6 @@ const coffeeMotion=(()=>{
       }
       if(changed||stepChanged){
         enter('.finder-band .quick-replies button,.finder-standalone .quick-replies button,.chat-match',{y:14,opacity:.3,stagger:.045});
-        enter('.answer-trail button:last-child',{scale:.93});
       }
       if(changed){
         enter('#catalogResults .product:nth-child(-n+6)',{opacity:.35,y:18,stagger:.045});
@@ -64,22 +63,34 @@ const coffeeMotion=(()=>{
   }
   return {
     render,
-    react(step){
-      // One small gesture per answer, independent of the blinking and gaze layers.
-      const poses=[
-        null,
-        ['.maya-head',{rotation:3,transformOrigin:'50% 90%'}],
-        ['.maya-cup',{y:-7,x:2}],
-        ['.maya-brows',{y:-3}],
-        ['.maya-head',{y:4,rotation:-2,transformOrigin:'50% 90%'}],
-        ['.maya-cup',{y:-10,x:-3}]
+    react(step,choice=0){
+      // Pair a primary gesture with a smaller accent. Keep the pupils independent.
+      const host=document.querySelector('.maya-host');
+      if(!host)return;
+      const tilt=rotation=>['head',{rotation,transformOrigin:'50% 90%'}];
+      const lift=(y,x=0)=>['cup',{y,x}];
+      const brow=y=>['brows',{y}];
+      const smile=n=>['smile-line',{scaleX:n,scaleY:n,transformOrigin:'center'}];
+      const nod=['head',{y:4,rotation:-1,transformOrigin:'50% 90%'}];
+      const gestures=[
+        [],
+        [[tilt(4),brow(-2)],[lift(-8,2),smile(1.2)]],
+        [[lift(-7),tilt(2)],[tilt(-4),smile(1.3)],[nod,brow(-3)],[lift(-4,4),brow(-2)],[brow(-4),tilt(3)]],
+        [[smile(1.35),lift(-5)],[brow(-4),tilt(-3)],[nod,lift(-4)],[tilt(4),smile(1.2)],[lift(-8,2),smile(1.4)],[tilt(-5),brow(-2)],[brow(-4),smile(1.5)]],
+        [[tilt(3),smile(1.2)],[nod,smile(1.3)],[lift(-8),nod],[brow(-3),tilt(-4)]],
+        [[nod,smile(1.25)],[tilt(-3),lift(-6)],[brow(-3),smile(1.4)]]
       ];
-      const [selector,pose]=poses[step];
-      const target=document.querySelector('.maya-host '+selector);
-      if(!target)return;
+      const options=gestures[step];
+      const drink=answers[0]===conversation()[0][1][1];
+      const variant=drink && step>1?(choice+1)%options.length:choice;
+      const pair=quizStep===5?[lift(-10,-3),smile(1.45)]:options[variant];
       run(()=>{
-        gsap.to(target,{...pose,duration:.29,repeat:1,yoyo:true,ease:'sine.inOut'});
-        if(step===5)gsap.to('.maya-host .maya-smile-line',{scaleX:1.28,scaleY:1.5,transformOrigin:'center',duration:.42,repeat:1,yoyo:true});
+        const parts=host.querySelectorAll('.maya-head,.maya-cup,.maya-brows,.maya-smile-line');
+        gsap.killTweensOf(parts);
+        gsap.set(parts,{clearProps:'transform,transformOrigin'});
+        pair.forEach(([part,pose],index)=>{
+          gsap.to(host.querySelector('.maya-'+part),{...pose,delay:index*.065,duration:.26+index*.05,repeat:1,yoyo:true,ease:'sine.inOut'});
+        });
       });
     },
     region(){run(()=>{
