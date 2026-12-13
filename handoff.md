@@ -5,6 +5,18 @@
 **Repository:** https://github.com/laarne/kapekultura
 **Public site:** https://laarne.github.io/kapekultura/
 
+## Lab Activity 2 checklist
+
+The supplied excerpt asks for five main pages but only numbers four. Keep checkout as the fifth pending any separate Page 5 instructions. Demonstrate with sample data only.
+
+1. Home (#home) includes the brand and logo, navigation, bag link, search above House favorites, categories, seasonal feature and subscription offer.
+2. Catalog (#catalog) has images, names, prices, categories, search, filters, sorting and product links.
+3. Details (#product/1 and #product/14) include a description, availability, price, quantity and Add to bag. All drinks have a description and demo availability.
+4. Shopping cart (#cart) shows editable lines and totals, delivery fee, customer and contact fields, address, payment choices and Place demo order. Add a product first.
+5. Checkout (#checkout) provides a dedicated review and submission route. Confirmation and history are additional pages. Cart and checkout share orderForm(). Draft fields stay in JS memory only, clearing on refresh, empty bag or successful order.
+
+Local Chrome checks included homepage search, stock and purchase controls for all products, invalid and successful direct cart submission, draft retention through quantity/promo edits and navigation, absence of test contact data in localStorage, a separate checkout journey and cart width checks at 320/390/768/1440. The supplied excerpt does not confirm any additional written deliverables.
+
 ## Guide navigation update
 
 Removed the editable chip strip. Opening choices still enter the guide immediately. From step two onward, select an answer and press Next or See picks. Previous keeps the selected answers, including from results. Switching product family clears incompatible answers. Step four still supports early finish. Reactions now pair a head, cup, brow or smile animation with an accent based on the answer and product family. The final result keeps the celebratory toast. Respect reduced motion. Local Chrome checks covered both routes and families at 320, 390, 768, 1240 and 1440 px, answer edits, early finish, animation and checkout. Update old QA scripts that called answer(i) for every step to use selectReply(i) and advanceQuiz() after the first choice.
